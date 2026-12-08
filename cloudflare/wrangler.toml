@@ -1,0 +1,16 @@
+name = "outage-scraper-trigger"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# GitHub drops many scheduled (cron) workflow runs, especially at the top of the hour,
+# so this Worker dispatches the scrapers instead, at 17 minutes past every hour.
+[triggers]
+crons = ["17 * * * *"]
+
+[vars]
+WORKFLOWS = "fgregg/dte-outages:scrape.yml,fgregg/consumer-energy-outages:scrape.yml"
+
+# Secret (not in this file): GITHUB_TOKEN, a fine-grained personal access token with
+# "Actions: Read and write" on the two repositories above.
+#   npx wrangler secret put GITHUB_TOKEN
